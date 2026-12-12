@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 48" fill="none">
+  <rect x="2" y="8" width="32" height="32" stroke="#7A1F2B" stroke-width="1.5"/>
+  <path d="M12 15H20.5C23 15 24.5 16.5 24.5 18.7C24.5 20.5 23.4 21.8 21.8 22.3C23.8 22.8 25.2 24.3 25.2 26.6C25.2 29.2 23.2 31 20.2 31H12V15ZM15.5 21.3H19.6C21 21.3 21.9 20.5 21.9 19.3C21.9 18.1 21 17.4 19.6 17.4H15.5V21.3ZM15.5 28.5H19.9C21.5 28.5 22.5 27.6 22.5 26.2C22.5 24.8 21.5 23.8 19.9 23.8H15.5V28.5Z" fill="#7A1F2B"/>
+  <text x="46" y="25" font-family="Georgia, 'Times New Roman', serif" font-size="20" letter-spacing="3.5" fill="#181615" font-weight="500">BRAMHANI</text>
+  <text x="47" y="39" font-family="system-ui, -apple-system, sans-serif" font-size="8.5" letter-spacing="4.5" fill="#68625D">FASHION ATELIER</text>
+</svg>
