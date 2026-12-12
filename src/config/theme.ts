@@ -129,7 +129,7 @@ const getCachedTheme = unstable_cache(
     };
   },
   ['store-theme-setting'],
-  { tags: ['settings'], revalidate: 3600 }
+  { tags: ['settings'], revalidate: 60 }
 );
 
 /**

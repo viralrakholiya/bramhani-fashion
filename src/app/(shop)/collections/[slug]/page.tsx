@@ -8,7 +8,7 @@ import { getCollectionBySlug } from '@/services/collections';
 import { getAvailableFilters, getProducts } from '@/services/products';
 import type { SortOption } from '@/types';
 
-export const revalidate = 3600;
+export const dynamic = 'force-dynamic';
 
 interface PageProps {
   params: Promise<{ slug: string }>;

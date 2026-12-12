@@ -29,6 +29,7 @@ export interface HeaderProps {
 export function Header({ menuItems }: HeaderProps) {
   const [isScrolled, setIsScrolled] = useState(false);
   const [activeMegaMenu, setActiveMegaMenu] = useState<MenuItem | null>(null);
+  const [failedLogoSrc, setFailedLogoSrc] = useState<string | null>(null);
 
   const openCart = useUIStore((s) => s.openCart);
   const openMobileMenu = useUIStore((s) => s.openMobileMenu);
@@ -48,6 +49,9 @@ export function Header({ menuItems }: HeaderProps) {
 
   const siteConfig = useSiteConfig();
   const isCenteredLogo = siteConfig.brand.logoPosition === 'center';
+  const showLogoImage =
+    Boolean(siteConfig.brand.logoLight) &&
+    failedLogoSrc !== siteConfig.brand.logoLight;
 
   return (
     <header
@@ -81,13 +85,14 @@ export function Header({ menuItems }: HeaderProps) {
                 aria-label={siteConfig.brand.name}
                 className="shrink-0"
               >
-                {siteConfig.brand.logoLight ? (
+                {showLogoImage ? (
                   <Image
                     src={siteConfig.brand.logoLight}
                     alt={siteConfig.brand.name}
                     width={175}
                     height={32}
                     priority
+                    onError={() => setFailedLogoSrc(siteConfig.brand.logoLight)}
                     className={cn(
                       'w-auto transition-all duration-200',
                       isScrolled ? 'h-7 sm:h-8' : 'h-8 sm:h-9'
@@ -123,13 +128,14 @@ export function Header({ menuItems }: HeaderProps) {
           {isCenteredLogo && (
             <div className="flex items-center justify-center lg:shrink-0">
               <Link href="/" aria-label={siteConfig.brand.name}>
-                {siteConfig.brand.logoLight ? (
+                {showLogoImage ? (
                   <Image
                     src={siteConfig.brand.logoLight}
                     alt={siteConfig.brand.name}
                     width={195}
                     height={36}
                     priority
+                    onError={() => setFailedLogoSrc(siteConfig.brand.logoLight)}
                     className={cn(
                       'w-auto transition-all duration-200',
                       isScrolled ? 'h-7 sm:h-8' : 'h-8 sm:h-9'

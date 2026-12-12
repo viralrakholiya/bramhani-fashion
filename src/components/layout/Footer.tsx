@@ -24,6 +24,10 @@ export function Footer() {
   const siteConfig = useSiteConfig();
   const addToast = useUIStore((s) => s.addToast);
   const [subscribed, setSubscribed] = useState(false);
+  const [failedLogoSrc, setFailedLogoSrc] = useState<string | null>(null);
+  const showDarkLogo =
+    Boolean(siteConfig.brand.logoDark) &&
+    failedLogoSrc !== siteConfig.brand.logoDark;
 
   const {
     register,
@@ -69,12 +73,13 @@ export function Footer() {
           {/* Brand + Newsletter */}
           <div className="lg:col-span-5 space-y-5">
             <Link href="/" className="inline-block">
-              {siteConfig.brand.logoDark ? (
+              {showDarkLogo ? (
                 <Image
                   src={siteConfig.brand.logoDark}
                   alt={siteConfig.brand.name}
                   width={190}
                   height={36}
+                  onError={() => setFailedLogoSrc(siteConfig.brand.logoDark)}
                   className="h-9 w-auto"
                 />
               ) : (

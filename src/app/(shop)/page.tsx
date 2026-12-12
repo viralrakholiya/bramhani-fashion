@@ -25,7 +25,7 @@ import {
 import { Newsletter } from '@/components/home/Newsletter';
 import { PromoPopup } from '@/components/home/PromoPopup';
 
-export const revalidate = 3600;
+export const dynamic = 'force-dynamic';
 
 function str(val: unknown, fallback = ''): string {
   return typeof val === 'string' && val.trim() ? val.trim() : fallback;

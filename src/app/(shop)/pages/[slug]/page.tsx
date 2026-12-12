@@ -9,7 +9,7 @@ import { getSiteConfig } from '@/config/site';
 import { buildMetadata } from '@/lib/seo';
 import { getAllStaticPages, getStaticPage } from '@/services/content';
 
-export const revalidate = 3600;
+export const dynamic = 'force-dynamic';
 
 export async function generateStaticParams() {
   const pages = await getAllStaticPages();

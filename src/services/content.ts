@@ -124,7 +124,7 @@ const getCachedHeaderMenu = unstable_cache(
     });
   },
   ['store-header-menu'],
-  { tags: ['menus'], revalidate: 3600 }
+  { tags: ['menus'], revalidate: 60 }
 );
 
 export async function getMenu(): Promise<MenuItem[]> {
@@ -162,7 +162,7 @@ const getCachedHomeData = unstable_cache(
     return { sections, banners, categories, testimonials };
   },
   ['store-home-data'],
-  { tags: ['homepage', 'banners', 'categories', 'testimonials'], revalidate: 3600 }
+  { tags: ['homepage', 'banners', 'categories', 'testimonials'], revalidate: 60 }
 );
 
 export async function getHomeSectionsData(): Promise<{
@@ -386,7 +386,7 @@ const getCachedStaticPages = unstable_cache(
     }));
   },
   ['store-static-pages'],
-  { tags: ['pages'], revalidate: 3600 }
+  { tags: ['pages'], revalidate: 60 }
 );
 
 export async function getStaticPage(

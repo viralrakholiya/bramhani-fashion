@@ -225,7 +225,7 @@ const getCachedProductRecords = unstable_cache(
     });
   },
   ['store-products-all'],
-  { tags: ['products', 'collections', 'categories'], revalidate: 3600 }
+  { tags: ['products', 'collections', 'categories'], revalidate: 60 }
 );
 
 async function loadProductRecords(): Promise<InternalProductRecord[]> {

@@ -21,7 +21,7 @@ import {
 } from '@/services/products';
 import { getRatingBreakdown, getReviewsByProductId } from '@/services/reviews';
 
-export const revalidate = 3600;
+export const dynamic = 'force-dynamic';
 
 interface PageProps {
   params: Promise<{ slug: string }>;

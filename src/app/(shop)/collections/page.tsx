@@ -7,7 +7,7 @@ import { getCollections } from '@/services/collections';
 import { buildMetadata } from '@/lib/seo';
 import { getSiteConfig } from '@/config/site';
 
-export const revalidate = 3600;
+export const dynamic = 'force-dynamic';
 
 export async function generateMetadata() {
   const currentSite = await getSiteConfig();

@@ -296,7 +296,7 @@ const getCachedSiteConfig = unstable_cache(
     };
   },
   ['store-site-config'],
-  { tags: ['settings', 'menus'], revalidate: 3600 }
+  { tags: ['settings', 'menus'], revalidate: 60 }
 );
 
 /**

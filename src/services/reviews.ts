@@ -35,7 +35,7 @@ const getCachedProductReviews = unstable_cache(
     }));
   },
   ['store-product-reviews'],
-  { tags: ['products'], revalidate: 3600 }
+  { tags: ['products'], revalidate: 60 }
 );
 
 export async function getReviewsByProductId(

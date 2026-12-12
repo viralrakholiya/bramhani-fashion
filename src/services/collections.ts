@@ -76,7 +76,7 @@ const getCachedCollectionsAndCategories = unstable_cache(
     return { collections, categories };
   },
   ['store-collections-and-categories'],
-  { tags: ['collections', 'categories'], revalidate: 3600 }
+  { tags: ['collections', 'categories'], revalidate: 60 }
 );
 
 function countForSlug(
