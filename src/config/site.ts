@@ -1,4 +1,4 @@
-import { unstable_cache } from 'next/cache';
+import { cache } from 'react';
 import { prisma } from '@/lib/prisma';
 import { resolveImageUrl } from '@/lib/media';
 import type {
@@ -34,7 +34,7 @@ const VALID_SOCIAL_PLATFORMS = new Set<SocialLink['platform']>([
   'twitter',
 ]);
 
-const getCachedSiteConfig = unstable_cache(
+const getCachedSiteConfig = cache(
   async (): Promise<SiteConfig> => {
     const [settingsRows, footerMenus] = await Promise.all([
       prisma.setting.findMany({
@@ -294,9 +294,7 @@ const getCachedSiteConfig = unstable_cache(
           }
         : siteConfig.defaultSeo,
     };
-  },
-  ['store-site-config'],
-  { tags: ['settings', 'menus'], revalidate: 60 }
+  }
 );
 
 /**

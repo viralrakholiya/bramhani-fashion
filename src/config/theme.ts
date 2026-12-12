@@ -1,4 +1,4 @@
-import { unstable_cache } from 'next/cache';
+import { cache } from 'react';
 import { prisma } from '@/lib/prisma';
 
 export type ButtonStyle = 'square' | 'rounded' | 'pill';
@@ -88,7 +88,7 @@ function hexToRgbTriplet(hex: string): string {
   return '0 0 0';
 }
 
-const getCachedTheme = unstable_cache(
+const getCachedTheme = cache(
   async (): Promise<ThemeConfig> => {
     const row = await prisma.setting.findUnique({
       where: { key: 'theme' },
@@ -127,9 +127,7 @@ const getCachedTheme = unstable_cache(
         ...(raw.fonts && typeof raw.fonts === 'object' ? raw.fonts : {}),
       },
     };
-  },
-  ['store-theme-setting'],
-  { tags: ['settings'], revalidate: 60 }
+  }
 );
 
 /**
