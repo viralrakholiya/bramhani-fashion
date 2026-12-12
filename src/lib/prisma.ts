@@ -23,7 +23,7 @@ function createAdapter(): PrismaMariaDb {
     user: decodeURIComponent(parsed.username),
     password: decodeURIComponent(parsed.password),
     database: parsed.pathname.replace(/^\//, ''),
-    connectionLimit: 10,
+    connectionLimit: 5,
     connectTimeout: 10000,
     acquireTimeout: 15000,
     ...(useStrictSsl
