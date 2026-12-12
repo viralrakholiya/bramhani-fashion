@@ -163,15 +163,13 @@ export default async function HomePage() {
           const bannerId = str(cfg.bannerId);
           const linkedBanner = bannerId
             ? banners.find((b) => b.id === bannerId)
-            : undefined;
+            : banners.find((b) => b.placement === 'promo');
 
           const title = str(cfg.title, linkedBanner?.title || '');
           if (!title) return null;
 
-          const image = resolveImageUrl(
-            str(cfg.image, linkedBanner?.image || ''),
-            '/images/products/placeholder.jpg'
-          );
+          const rawImage = str(cfg.image, linkedBanner?.image || '');
+          const image = rawImage ? resolveImageUrl(rawImage, '') : undefined;
 
           return (
             <PromoBanner

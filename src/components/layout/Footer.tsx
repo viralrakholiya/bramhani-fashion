@@ -123,9 +123,9 @@ export function Footer() {
                     </div>
                     <Button
                       type="submit"
-                      variant="primary"
+                      variant="inverted"
                       isLoading={isSubmitting}
-                      className="border-background bg-background text-foreground [--btn-fill-color:var(--color-primary)] hover:border-primary hover:text-primary-foreground font-semibold"
+                      className="font-semibold"
                     >
                       Subscribe
                     </Button>

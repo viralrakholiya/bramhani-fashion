@@ -4,7 +4,13 @@ import * as React from 'react';
 import { Loader2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 
-export type ButtonVariant = 'primary' | 'secondary' | 'ghost' | 'link' | 'icon';
+export type ButtonVariant =
+  | 'primary'
+  | 'secondary'
+  | 'inverted'
+  | 'ghost'
+  | 'link'
+  | 'icon';
 export type ButtonSize = 'sm' | 'md' | 'lg';
 
 export interface ButtonProps
@@ -20,6 +26,8 @@ const VARIANT_CLASSES: Record<ButtonVariant, string> = {
     'btn-slide-fill bg-primary text-primary-foreground border border-primary hover:shadow-editorial [--btn-fill-color:var(--color-primary-hover)]',
   secondary:
     'btn-slide-fill bg-transparent text-foreground border border-foreground hover:text-primary-foreground hover:border-primary [--btn-fill-color:var(--color-primary)]',
+  inverted:
+    'btn-slide-fill bg-background text-foreground border border-background hover:text-accent-foreground hover:border-accent hover:shadow-editorial [--btn-fill-color:var(--color-accent)]',
   ghost:
     'bg-transparent text-foreground hover:bg-muted border border-transparent',
   link: 'bg-transparent text-primary hover:text-primary-hover underline-offset-4 hover:underline p-0 h-auto border-none',

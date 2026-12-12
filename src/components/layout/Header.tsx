@@ -212,10 +212,19 @@ export function Header({ menuItems }: HeaderProps) {
           className="hidden lg:flex items-center justify-center gap-8 border-t border-border/60 py-2.5"
         >
           {menuItems.map((item) => {
-            const hasMenu = Boolean(item.columns?.length);
+            const hasMenu = Boolean(
+              item.columns?.length || item.featuredImage
+            );
+            const isCompact =
+              hasMenu &&
+              (item.columns?.length ?? 0) <= 2 &&
+              !item.featuredImage;
+            const isOpen = activeMegaMenu?.id === item.id;
+
             return (
               <div
                 key={item.id}
+                className={isCompact ? 'relative' : undefined}
                 onMouseEnter={() =>
                   setActiveMegaMenu(hasMenu ? item : null)
                 }
@@ -223,11 +232,20 @@ export function Header({ menuItems }: HeaderProps) {
                 <Link
                   href={item.href}
                   onClick={() => setActiveMegaMenu(null)}
-                  data-active={activeMegaMenu?.id === item.id}
+                  data-active={isOpen}
                   className="nav-link-underline py-1 text-xs font-medium uppercase tracking-[0.16em] text-foreground hover:text-primary transition-colors"
                 >
                   {item.label}
                 </Link>
+
+                <AnimatePresence>
+                  {isOpen && isCompact && (
+                    <MegaMenu
+                      item={item}
+                      onClose={() => setActiveMegaMenu(null)}
+                    />
+                  )}
+                </AnimatePresence>
               </div>
             );
           })}
@@ -235,12 +253,14 @@ export function Header({ menuItems }: HeaderProps) {
       </Container>
 
       <AnimatePresence>
-        {activeMegaMenu && (
-          <MegaMenu
-            item={activeMegaMenu}
-            onClose={() => setActiveMegaMenu(null)}
-          />
-        )}
+        {activeMegaMenu &&
+          !((activeMegaMenu.columns?.length ?? 0) <= 2 &&
+            !activeMegaMenu.featuredImage) && (
+            <MegaMenu
+              item={activeMegaMenu}
+              onClose={() => setActiveMegaMenu(null)}
+            />
+          )}
       </AnimatePresence>
     </header>
   );

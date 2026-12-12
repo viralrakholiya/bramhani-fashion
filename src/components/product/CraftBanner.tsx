@@ -72,17 +72,25 @@ export async function CraftBanner({ product }: CraftBannerProps) {
 
       {/* Editorial Craftsmanship Banner */}
       <div className="grid grid-cols-1 lg:grid-cols-12 overflow-hidden rounded-theme bg-foreground text-background shadow-editorial">
-        <ImageBox
-          src={product.images[0]}
-          alt={`${product.title} details`}
-          sizes="(max-width: 1024px) 100vw, 40vw"
-          className="min-h-[280px] sm:min-h-[340px] lg:col-span-5"
-          imageClassName="object-top"
-        >
-          <div className="absolute inset-0 bg-gradient-to-t from-foreground/45 via-transparent to-transparent lg:bg-gradient-to-r lg:from-transparent lg:to-foreground/35" />
-        </ImageBox>
+        {product.images[0] && (
+          <ImageBox
+            src={product.images[0]}
+            alt={`${product.title} details`}
+            sizes="(max-width: 1024px) 100vw, 40vw"
+            className="aspect-[4/3] lg:aspect-auto lg:min-h-[340px] lg:col-span-5 bg-background/5"
+            imageClassName="object-cover object-center"
+          >
+            <div className="absolute inset-0 bg-gradient-to-t from-foreground/30 via-transparent to-transparent lg:bg-gradient-to-r lg:from-transparent lg:to-foreground/20" />
+          </ImageBox>
+        )}
 
-        <div className="lg:col-span-7 flex flex-col justify-center p-7 sm:p-10 lg:p-12 space-y-4">
+        <div
+          className={
+            product.images[0]
+              ? 'lg:col-span-7 flex flex-col justify-center p-7 sm:p-10 lg:p-12 space-y-4'
+              : 'lg:col-span-12 flex flex-col justify-center p-7 sm:p-10 lg:p-12 space-y-4'
+          }
+        >
           <p className="text-[11px] font-semibold uppercase tracking-[0.22em] text-accent">
             Craft &amp; Material · {material}
           </p>
@@ -108,11 +116,7 @@ export async function CraftBanner({ product }: CraftBannerProps) {
 
           <div className="pt-2">
             <Link href={`/collections/${product.categorySlug}`}>
-              <Button
-                variant="primary"
-                size="md"
-                className="border-background bg-background text-foreground [--btn-fill-color:var(--color-primary)] hover:border-primary hover:text-primary-foreground"
-              >
+              <Button variant="inverted" size="md" className="font-semibold">
                 Explore More {product.category}
               </Button>
             </Link>
