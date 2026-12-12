@@ -65,7 +65,7 @@ export function Header({ menuItems }: HeaderProps) {
         <div
           className={cn(
             'flex items-center justify-between gap-4 transition-all duration-200',
-            isScrolled ? 'h-14 sm:h-16' : 'h-16 sm:h-20'
+            isScrolled ? 'h-16 sm:h-[72px]' : 'h-[72px] sm:h-24'
           )}
         >
           {/* Left cluster */}
@@ -89,13 +89,13 @@ export function Header({ menuItems }: HeaderProps) {
                   <Image
                     src={siteConfig.brand.logoLight}
                     alt={siteConfig.brand.name}
-                    width={175}
-                    height={32}
+                    width={220}
+                    height={48}
                     priority
                     onError={() => setFailedLogoSrc(siteConfig.brand.logoLight)}
                     className={cn(
-                      'w-auto transition-all duration-200',
-                      isScrolled ? 'h-7 sm:h-8' : 'h-8 sm:h-9'
+                      'w-auto object-contain transition-all duration-200',
+                      isScrolled ? 'h-9 sm:h-11' : 'h-10 sm:h-12'
                     )}
                   />
                 ) : (
@@ -132,13 +132,13 @@ export function Header({ menuItems }: HeaderProps) {
                   <Image
                     src={siteConfig.brand.logoLight}
                     alt={siteConfig.brand.name}
-                    width={195}
-                    height={36}
+                    width={260}
+                    height={56}
                     priority
                     onError={() => setFailedLogoSrc(siteConfig.brand.logoLight)}
                     className={cn(
-                      'w-auto transition-all duration-200',
-                      isScrolled ? 'h-7 sm:h-8' : 'h-8 sm:h-9'
+                      'w-auto object-contain transition-all duration-200',
+                      isScrolled ? 'h-10 sm:h-12' : 'h-12 sm:h-14'
                     )}
                   />
                 ) : (
