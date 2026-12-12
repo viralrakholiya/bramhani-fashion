@@ -5,7 +5,8 @@
   "description": "Reusable editorial fashion e-commerce storefront powered by Next.js App Router",
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "prisma generate && next build",
+    "postinstall": "prisma generate",
     "start": "next start",
     "lint": "eslint src",
     "typecheck": "tsc --noEmit"
