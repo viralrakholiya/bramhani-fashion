@@ -1,6 +1,43 @@
 import type { NextConfig } from 'next';
 
-const productionImageHost = process.env.NEXT_PUBLIC_IMAGE_HOST?.trim();
+function extractHostPattern(raw: string): { protocol: 'http' | 'https'; hostname: string } | null {
+  const trimmed = raw.trim();
+  if (!trimmed) return null;
+  try {
+    const withProto = trimmed.includes('://') ? trimmed : `https://${trimmed}`;
+    const parsed = new URL(withProto);
+    const hostname = parsed.hostname.trim();
+    if (!hostname) return null;
+    return {
+      protocol: parsed.protocol === 'http:' ? 'http' : 'https',
+      hostname,
+    };
+  } catch {
+    return null;
+  }
+}
+
+const rawImageHosts = [
+  process.env.ADMIN_URL,
+  process.env.NEXT_PUBLIC_ADMIN_URL,
+  ...(process.env.NEXT_PUBLIC_IMAGE_HOST?.split(',') ?? []),
+].filter((v): v is string => Boolean(v && v.trim()));
+
+const dynamicRemotePatterns = Array.from(
+  new Map(
+    rawImageHosts
+      .map(extractHostPattern)
+      .filter((x): x is NonNullable<typeof x> => Boolean(x))
+      .map((item) => [
+        `${item.protocol}://${item.hostname}`,
+        {
+          protocol: item.protocol,
+          hostname: item.hostname,
+          pathname: '/**',
+        },
+      ])
+  ).values()
+);
 
 const nextConfig: NextConfig = {
   images: {
@@ -24,16 +61,7 @@ const nextConfig: NextConfig = {
         port: '3001',
         pathname: '/uploads/**',
       },
-      // Production image domain (set NEXT_PUBLIC_IMAGE_HOST in .env or add your CDN/admin domain below)
-      ...(productionImageHost
-        ? [
-            {
-              protocol: 'https' as const,
-              hostname: productionImageHost,
-              pathname: '/**',
-            },
-          ]
-        : []),
+      ...dynamicRemotePatterns,
     ],
   },
 };
