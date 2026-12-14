@@ -1,4 +1,4 @@
-import { unstable_cache } from 'next/cache';
+import { cache } from 'react';
 import { prisma } from '@/lib/prisma';
 import { htmlToLines, stripHtml } from '@/lib/html';
 import { resolveImageUrl } from '@/lib/media';
@@ -73,7 +73,7 @@ const DEFAULT_SHIPPING_AND_RETURNS = [
   'Easy returns and size exchanges on eligible orders',
 ];
 
-const getCachedProductRecords = unstable_cache(
+const getCachedProductRecords = cache(
   async (): Promise<InternalProductRecord[]> => {
     const rows = await prisma.product.findMany({
       where: { isActive: true },
@@ -223,9 +223,7 @@ const getCachedProductRecords = unstable_cache(
           row.category?.parent?.isActive ? row.category.parent.slug : undefined,
       };
     });
-  },
-  ['store-products-all'],
-  { tags: ['products', 'collections', 'categories'], revalidate: 60 }
+  }
 );
 
 async function loadProductRecords(): Promise<InternalProductRecord[]> {

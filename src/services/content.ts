@@ -1,4 +1,4 @@
-import { unstable_cache } from 'next/cache';
+import { cache } from 'react';
 import { prisma } from '@/lib/prisma';
 import { parseHtmlToSections } from '@/lib/html';
 import { resolveImageUrl } from '@/lib/media';
@@ -45,7 +45,7 @@ export interface DbCategoryRecord {
   sortOrder: number;
 }
 
-const getCachedHeaderMenu = unstable_cache(
+const getCachedHeaderMenu = cache(
   async (): Promise<MenuItem[]> => {
     const menu = await prisma.menu.findUnique({
       where: { name: 'header' },
@@ -122,9 +122,7 @@ const getCachedHeaderMenu = unstable_cache(
         ...(columns.length > 0 ? { columns } : {}),
       };
     });
-  },
-  ['store-header-menu'],
-  { tags: ['menus'], revalidate: 60 }
+  }
 );
 
 export async function getMenu(): Promise<MenuItem[]> {
@@ -139,7 +137,7 @@ export async function getMenu(): Promise<MenuItem[]> {
   }
 }
 
-const getCachedHomeData = unstable_cache(
+const getCachedHomeData = cache(
   async () => {
     const [sections, banners, categories, testimonials] = await Promise.all([
       prisma.homeSection.findMany({
@@ -160,9 +158,7 @@ const getCachedHomeData = unstable_cache(
     ]);
 
     return { sections, banners, categories, testimonials };
-  },
-  ['store-home-data'],
-  { tags: ['homepage', 'banners', 'categories', 'testimonials'], revalidate: 60 }
+  }
 );
 
 export async function getHomeSectionsData(): Promise<{
@@ -367,7 +363,7 @@ export async function getHomeContent(): Promise<{
   };
 }
 
-const getCachedStaticPages = unstable_cache(
+const getCachedStaticPages = cache(
   async (): Promise<StaticPageContent[]> => {
     const rows = await prisma.page.findMany({
       where: { isActive: true },
@@ -384,9 +380,7 @@ const getCachedStaticPages = unstable_cache(
       updatedAt: today,
       sections: parseHtmlToSections(row.content),
     }));
-  },
-  ['store-static-pages'],
-  { tags: ['pages'], revalidate: 60 }
+  }
 );
 
 export async function getStaticPage(

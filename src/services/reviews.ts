@@ -1,8 +1,8 @@
-import { unstable_cache } from 'next/cache';
+import { cache } from 'react';
 import { prisma } from '@/lib/prisma';
 import type { Review } from '@/types';
 
-const getCachedProductReviews = unstable_cache(
+const getCachedProductReviews = cache(
   async (productId: string): Promise<Review[]> => {
     const rows = await prisma.review.findMany({
       where: {
@@ -33,9 +33,7 @@ const getCachedProductReviews = unstable_cache(
       verifiedPurchase: Boolean(r.customerId),
       createdAt: r.createdAt.toISOString(),
     }));
-  },
-  ['store-product-reviews'],
-  { tags: ['products'], revalidate: 60 }
+  }
 );
 
 export async function getReviewsByProductId(

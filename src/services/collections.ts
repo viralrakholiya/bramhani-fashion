@@ -1,4 +1,4 @@
-import { unstable_cache } from 'next/cache';
+import { cache } from 'react';
 import { prisma } from '@/lib/prisma';
 import { stripHtml } from '@/lib/html';
 import { resolveImageUrl } from '@/lib/media';
@@ -55,7 +55,7 @@ const BUILTIN_COLLECTIONS: Omit<Collection, 'productCount'>[] = [
   },
 ];
 
-const getCachedCollectionsAndCategories = unstable_cache(
+const getCachedCollectionsAndCategories = cache(
   async () => {
     const [collections, categories] = await Promise.all([
       prisma.collection.findMany({
@@ -74,9 +74,7 @@ const getCachedCollectionsAndCategories = unstable_cache(
     ]);
 
     return { collections, categories };
-  },
-  ['store-collections-and-categories'],
-  { tags: ['collections', 'categories'], revalidate: 60 }
+  }
 );
 
 function countForSlug(

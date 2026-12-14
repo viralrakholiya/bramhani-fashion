@@ -10,6 +10,8 @@ import { getSiteConfig } from '@/config/site';
 import { getCollections } from '@/services/collections';
 import { getMenu } from '@/services/content';
 
+export const dynamic = 'force-dynamic';
+
 export default async function ShopLayout({
   children,
 }: {

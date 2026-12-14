@@ -5,6 +5,8 @@ import { getCollections } from '@/services/collections';
 import { getAllStaticPages, getBlogPosts } from '@/services/content';
 import { getAllProducts } from '@/services/products';
 
+export const dynamic = 'force-dynamic';
+
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = getSiteUrl();
   const [site, products, collections, pages, posts] = await Promise.all([

@@ -5,12 +5,7 @@ import { Breadcrumb } from '@/components/ui/Breadcrumb';
 import { ImageBox } from '@/components/ui/ImageBox';
 import { formatDate } from '@/lib/format';
 import { buildMetadata } from '@/lib/seo';
-import { getBlogPostBySlug, getBlogPosts } from '@/services/content';
-
-export async function generateStaticParams() {
-  const posts = await getBlogPosts();
-  return posts.map((p) => ({ slug: p.slug }));
-}
+import { getBlogPostBySlug } from '@/services/content';
 
 export async function generateMetadata({
   params,
